@@ -1,0 +1,81 @@
+# Envelope "You've got mail" card for Home Assistant
+# Needs: button-card (HACS / Marketplace) and the IMAP integration.
+# Replace sensor.YOUR_IMAP_SENSOR with your IMAP messages sensor,
+# and change url_path if you don't use Gmail.
+type: custom:button-card
+entity: sensor.YOUR_IMAP_SENSOR
+show_icon: false
+show_name: false
+show_state: false
+tap_action:
+  action: url
+  url_path: https://mail.google.com/
+hold_action:
+  action: more-info
+custom_fields:
+  env: >
+    [[[
+      const n = parseInt(entity.state) || 0;
+      const open = n > 0;
+      const count = n > 99 ? '99+' : n;
+      return `
+        <div class="wrap">
+          <div class="env ${open ? 'open' : ''}">
+            <div class="back"></div>
+            <div class="letter">
+              <div class="lhead">You've got mail</div>
+              <div class="line"></div><div class="line short"></div><div class="line"></div>
+            </div>
+            <div class="front"></div>
+            <div class="flap"></div>
+            ${open ? `<div class="seal">${count}</div>` : ''}
+          </div>
+          <div class="caption">${open ? `${n} unread email${n === 1 ? '' : 's'}` : 'No new mail'}</div>
+          <div class="sub">Gmail · tap to open</div>
+        </div>`;
+    ]]]
+styles:
+  card:
+    - background: transparent
+    - border: none
+    - box-shadow: none
+    - padding: 10px 0 6px 0
+    - overflow: visible
+  grid:
+    - grid-template-areas: '"env"'
+    - grid-template-columns: 1fr
+    - grid-template-rows: auto
+  custom_fields:
+    env:
+      - justify-self: stretch
+extra_styles: |
+  .wrap { display: flex; flex-direction: column; align-items: center; }
+  .env { position: relative; width: min(240px, 86%); aspect-ratio: 1.6; perspective: 600px; margin-top: 40px; }
+  .back { position: absolute; inset: 0; background: #d9c39a; border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
+  .letter { position: absolute; left: 7%; right: 7%; top: 8%; height: 80%; background: #fffdf7; border-radius: 6px; z-index: 1;
+            padding: 8px 10px; box-sizing: border-box; transition: transform 0.9s cubic-bezier(.3,1.4,.5,1); }
+  .lhead { font-size: 12px; font-weight: 700; color: #b71c1c; margin-bottom: 6px; font-family: "Segoe UI", Roboto, sans-serif; }
+  .line { height: 5px; border-radius: 3px; background: #cfc6b4; margin: 6px 0; }
+  .line.short { width: 60%; }
+  .front { position: absolute; inset: 0; z-index: 2; border-radius: 10px; background: linear-gradient(160deg, #f3e3c0, #e6d0a3);
+           clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+  .flap { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 3; background: linear-gradient(180deg, #e9d6ab, #d8bf8f);
+          clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform 0.8s ease, z-index 0s 0.4s;
+          border-radius: 10px 10px 0 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25)); }
+  .seal { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 4; min-width: 44px; height: 44px; padding: 0 6px;
+          box-sizing: border-box; border-radius: 22px; background: radial-gradient(circle at 35% 30%, #ef5350, #b71c1c 70%);
+          color: #fff; font: 800 18px/44px "Segoe UI", Roboto, sans-serif; text-align: center;
+          box-shadow: 0 0 0 3px rgba(183,28,28,0.35), 0 4px 10px rgba(0,0,0,0.5); animation: sealPulse 2s ease-in-out infinite; }
+  .env.open .flap { transform: rotateX(180deg); z-index: 0; }
+  .env.open .letter { animation: peek 3s ease-in-out infinite; }
+  .caption { margin-top: 12px; font-size: 17px; font-weight: 700; color: var(--primary-text-color); }
+  .env.open ~ .caption { color: #ffca28; }
+  .sub { font-size: 12px; opacity: 0.7; color: var(--primary-text-color); }
+  @keyframes peek {
+    0%, 100% { transform: translateY(-20%); }
+    50% { transform: translateY(-28%); }
+  }
+  @keyframes sealPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.12); }
+  }
