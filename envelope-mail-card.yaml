@@ -2,6 +2,7 @@
 # Needs: button-card (HACS / Marketplace) and the IMAP integration.
 # Replace sensor.YOUR_IMAP_SENSOR with your IMAP messages sensor,
 # and change url_path if you don't use Gmail.
+# Colors: change the values under "variables", or copy a preset from the README.
 type: custom:button-card
 entity: sensor.YOUR_IMAP_SENSOR
 show_icon: false
@@ -16,6 +17,16 @@ tap_action:
   url_path: https://mail.google.com/
 hold_action:
   action: more-info
+variables:
+  # Classic kraft paper (default)
+  paper_light: '#f3e3c0'
+  paper_mid: '#e6d0a3'
+  paper_dark: '#d9c39a'
+  letter: '#fffdf7'
+  seal_light: '#ef5350'
+  seal_dark: '#b71c1c'
+  seal_text: '#ffffff'
+  highlight: '#ffca28'
 custom_fields:
   env: >
     [[[
@@ -23,7 +34,7 @@ custom_fields:
       const open = n > 0;
       const count = n > 99 ? '99+' : n;
       return `
-        <div class="wrap">
+        <div class="wrap" style="--pl:${variables.paper_light};--pm:${variables.paper_mid};--pd:${variables.paper_dark};--lt:${variables.letter};--sl:${variables.seal_light};--sd:${variables.seal_dark};--st:${variables.seal_text};--hl:${variables.highlight}">
           <div class="env ${open ? 'open' : ''}">
             <div class="back"></div>
             <div class="letter">
@@ -55,25 +66,25 @@ styles:
 extra_styles: |
   .wrap { display: flex; flex-direction: column; align-items: center; }
   .env { position: relative; width: min(240px, 86%); aspect-ratio: 1.6; perspective: 600px; margin-top: 40px; }
-  .back { position: absolute; inset: 0; background: #d9c39a; border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
-  .letter { position: absolute; left: 7%; right: 7%; top: 8%; height: 80%; background: #fffdf7; border-radius: 6px; z-index: 1;
+  .back { position: absolute; inset: 0; background: var(--pd); border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
+  .letter { position: absolute; left: 7%; right: 7%; top: 8%; height: 80%; background: var(--lt); border-radius: 6px; z-index: 1;
             padding: 8px 10px; box-sizing: border-box; transition: transform 0.9s cubic-bezier(.3,1.4,.5,1); }
-  .lhead { font-size: 12px; font-weight: 700; color: #b71c1c; margin-bottom: 6px; font-family: "Segoe UI", Roboto, sans-serif; }
+  .lhead { font-size: 12px; font-weight: 700; color: var(--sd); margin-bottom: 6px; font-family: "Segoe UI", Roboto, sans-serif; }
   .line { height: 5px; border-radius: 3px; background: #cfc6b4; margin: 6px 0; }
   .line.short { width: 60%; }
-  .front { position: absolute; inset: 0; z-index: 2; border-radius: 10px; background: linear-gradient(160deg, #f3e3c0, #e6d0a3);
+  .front { position: absolute; inset: 0; z-index: 2; border-radius: 10px; background: linear-gradient(160deg, var(--pl), var(--pm));
            clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
-  .flap { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 3; background: linear-gradient(180deg, #e9d6ab, #d8bf8f);
+  .flap { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 3; background: linear-gradient(180deg, color-mix(in srgb, var(--pm) 60%, var(--pl)), color-mix(in srgb, var(--pd) 85%, #000));
           clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform 0.8s ease, z-index 0s 0.4s;
           border-radius: 10px 10px 0 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25)); }
   .seal { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 4; min-width: 44px; height: 44px; padding: 0 6px;
-          box-sizing: border-box; border-radius: 22px; background: radial-gradient(circle at 35% 30%, #ef5350, #b71c1c 70%);
-          color: #fff; font: 800 18px/44px "Segoe UI", Roboto, sans-serif; text-align: center;
-          box-shadow: 0 0 0 3px rgba(183,28,28,0.35), 0 4px 10px rgba(0,0,0,0.5); animation: sealPulse 2s ease-in-out infinite; }
+          box-sizing: border-box; border-radius: 22px; background: radial-gradient(circle at 35% 30%, var(--sl), var(--sd) 70%);
+          color: var(--st); font: 800 18px/44px "Segoe UI", Roboto, sans-serif; text-align: center;
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--sd) 35%, transparent), 0 4px 10px rgba(0,0,0,0.5); animation: sealPulse 2s ease-in-out infinite; }
   .env.open .flap { transform: rotateX(180deg); z-index: 0; }
   .env.open .letter { animation: peek 3s ease-in-out infinite; }
   .caption { margin-top: 12px; font-size: 17px; font-weight: 700; color: var(--primary-text-color); }
-  .env.open ~ .caption { color: #ffca28; }
+  .env.open ~ .caption { color: var(--hl); }
   .sub { font-size: 12px; opacity: 0.7; color: var(--primary-text-color); }
   @keyframes peek {
     0%, 100% { transform: translateY(-20%); }
