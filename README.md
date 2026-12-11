@@ -20,4 +20,6 @@ A dashboard card that shows your unread email count as a paper envelope.
 3. If you don't use Gmail, change `url_path` to your webmail address.
 4. Add a card to your dashboard, choose **Manual**, and paste the YAML.
 
+On a sections dashboard the card spans the full width of its section. To make it narrower, change or remove the `grid_options` lines.
+
 Made by cowboysdude. MIT License.
