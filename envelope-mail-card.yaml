@@ -7,6 +7,10 @@ entity: sensor.YOUR_IMAP_SENSOR
 show_icon: false
 show_name: false
 show_state: false
+# Full width on a sections dashboard (ignored on masonry views)
+grid_options:
+  columns: full
+  rows: auto
 tap_action:
   action: url
   url_path: https://mail.google.com/
